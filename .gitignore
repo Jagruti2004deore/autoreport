@@ -1,0 +1,19 @@
+# Build output
+target/
+*.class
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Secrets and logs (never commit these)
+.env
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node (frontend, later)
+node_modules/
