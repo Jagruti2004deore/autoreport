@@ -12,6 +12,7 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Stream;
 
+
 public class OrderReport {
 
     // The only statuses we accept.
