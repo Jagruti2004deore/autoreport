@@ -83,6 +83,12 @@ public class OrderReport {
         return RowResult.ok(new Order(orderId, product, amount, status, orderDate));
     }
 
+               static BigDecimal totalFor(List<Order> orders, Status status) {
+        return orders.stream()
+                .filter(o -> o.status() == status)
+                .map(Order::amount)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
     public static void main(String[] args) throws IOException {
         Path file = Path.of(args.length > 0 ? args[0] : "orders.csv");
 
@@ -134,6 +140,13 @@ public class OrderReport {
         System.out.println("PAID      : " + paidCount + " orders, "
                 + paidTotal.setScale(2, RoundingMode.HALF_EVEN));
 
-        // ===== YOUR TASKS GO BELOW THIS LINE =====
+                      // ===== YOUR TASKS GO BELOW THIS LINE =====
+        System.out.println("PENDING   : " + totalFor(accepted, Status.PENDING).setScale(2, RoundingMode.HALF_EVEN));
+        System.out.println("CANCELLED : " + totalFor(accepted, Status.CANCELLED).setScale(2, RoundingMode.HALF_EVEN));
+        System.out.println("REFUNDED  : " + totalFor(accepted, Status.REFUNDED).setScale(2, RoundingMode.HALF_EVEN));
+
+        BigDecimal netRevenue = paidTotal.subtract(totalFor(accepted, Status.REFUNDED));
+        System.out.println("NET       : " + netRevenue.setScale(2, RoundingMode.HALF_EVEN));
     }
 }
+
