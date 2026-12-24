@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.autoreport</groupId>
-	<artifactId>autoreport-core</artifactId>
+	<artifactId>data-service</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>autoreport-core</name>
+	<name>data-service</name>
 	<description/>
 	<url/>
 	<licenses>

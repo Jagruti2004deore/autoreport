@@ -30,3 +30,9 @@
 - Concepts: generics (Result<T>), custom unchecked exception vs Result, JUnit 5 + AssertJ, parameterized tests, test resources as an oracle
 - Features completed: ingestion and analytics packages in autoreport-core with 18 passing tests based on docs/expected-results.md
 - Bugs resolved: a paste that silently failed left Result.java missing; commands run from the wrong folder created a stray folder. Always check the prompt path and list files after creating them
+
+## Microservices step 1
+- Converted the repo to a multi-module Maven build: root aggregator pom, services/data-service (renamed from autoreport-core), data-service on port 8081
+- Concepts: aggregator pom, module, artifactId, per-service port and database ownership
+- All 18 tests still pass from the root (.\mvnw test)
+- Bug resolved: Maven said "no POM in this directory" because the root pom.xml had not been created yet
