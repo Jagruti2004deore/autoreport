@@ -25,3 +25,8 @@
 - Concepts: List vs Set vs Map, hashCode/equals contract, record equality (all fields) vs business-key dedup with Map.putIfAbsent
 - Features completed: V1 Flyway migration creating the orders table (NUMERIC(14,2), unique (org_id, external_order_id), CHECK constraints, index)
 - Learned: never edit an applied migration; the database enforces uniqueness even if Java code has a bug; identity ids can have gaps because failed inserts still consume a number
+
+## Day 3
+- Concepts: generics (Result<T>), custom unchecked exception vs Result, JUnit 5 + AssertJ, parameterized tests, test resources as an oracle
+- Features completed: ingestion and analytics packages in autoreport-core with 18 passing tests based on docs/expected-results.md
+- Bugs resolved: a paste that silently failed left Result.java missing; commands run from the wrong folder created a stray folder. Always check the prompt path and list files after creating them
